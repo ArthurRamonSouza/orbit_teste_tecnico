@@ -66,7 +66,7 @@ Retorno esperado:
 }
 ```
 
-Pensando em *performance*, a biblioteca **aiohttp** e métodos *assíncronos* foram utilizados na função **_get_weather_** para evitar o travamento das *threads* ao esperar uma resposta da API externa.
+Pensando em *performance*, a biblioteca **aiohttp** e métodos *assíncronos* foram utilizados na função **_get_weather_** para evitar o travamento das *threads* ao esperar uma resposta da API externa, sendo possível realizar todas as requisições simultaneamente.
 
 ### 1.2.2 Fase de Carregamento e Transformação
 Os dados extraídos da API são carregados em um **pandas.DataFrame**, estrutura de dados extremamente poderosa e eficiente, e as seguintes transformações são aplicadas:  
@@ -102,3 +102,62 @@ para o modelo visa manter a estrutura de dados menor e mais concisa, permitindo 
 
 Para isto, a função **_preprare_for_llm_** foi criada, recebendo o DataFrame original e retornando um novo DataFrame reduzido.  
 
+## 2. Integração com LLM 🤖 (llm_analyzer.py) 
+### 2.1 Escolha do LLM
+Visando uma análise e um teste rápido e fácil do código, bastando criar um arquivo **.env** com as chaves das APIs utilizadas, a sugestão de utilizar a API da OpenAI e seus modelos de LLM foi acatada. *(Embora eu goste de usar modelos locais com o Ollama 🦙😃)*
+
+A escolha do modelo **GPT-3.5 Turbo** representa um equilíbrio entre performance, latência e custo. Ele é eficiente para a tarefa de análise e resumo de dados, oferecendo respostas rápidas e precisas sem a necessidade de modelos mais caros e complexos, como os modelos mais recentes.  
+
+### 2.2 Análise com LLM
+Para a tarefa de análise meteorológica, foram utilizadas as seguintes configurações, buscando otimizar a qualidade da resposta e o custo da operação:
+
+* **temperature (0.2):** Para controlar a aleatoriedade da resposta do modelo. Um valor baixo (próximo de 0) foi escolhido para garantir que a análise seja consistente e o modelo evite alucinar adicionanndo informações não presentes nos dados.
+
+* **max_tokens (500):** A quantidade máxima de tokens na resposta foi limitado para controlar o tamanho da análise, evitando respostas longas e mantendo o foco nas informações essenciais. Isso ajuda a reduzir o custo por requisição.
+
+* **One-Shot Prompting:** Técnica de engenharia de prompt utilizada para obter resultados mais consistentes e no formato desejado.
+
+```text
+Análise Meteorológica
+
+    1. Resumo das condições atuais
+    ...
+
+    2. Cidade com melhor/pior tempo
+    ...
+
+    3. Recomendações de atividades
+    ...
+
+    4. Tendência geral do clima
+    ...
+```
+* **Role-Playing (Role):** O prompt define um papel *"Você é um analista de dados meteorológicos que realiza analise de dados JSON de diferentes cidades brasileiras e gera análises em português do Brasil."*, o que ajuda a direcionar o estilo e o tom da resposta. O modelo se comporta como um especialista no assunto, oferecendo uma análise mais precisa e profissional.
+
+* **Instrução Clara (Task):** A tarefa é detalhada em um formato conciso e estruturado, listando exatamente as quatro seções que o relatório deve conter. Isso elimina a ambiguidade e ajuda o modelo a focar nas informações essenciais.  
+
+### 2.3 Exemplo de Relatório Gerado
+```text
+Análise Meteorológica
+
+
+1. Resumo das condições atuais
+As condições climáticas variam entre as cidades analisadas. Em João Pessoa e Recife, o tempo está com nuvens dispersas e quebradas, respectivamente, indicando condições favoráveis para atividades ao ar livre. Porto Alegre e Santa Catarina apresentam chuva moderada e nuvens carregadas, sugerindo cautela ao sair. Manaus, Rio Branco, São Paulo, Minas Gerais e Brasília têm céu claro ou parcialmente nublado, com ventos suaves, permitindo diversas atividades.
+
+2. Cidade com melhor/pior tempo
+Melhor tempo: Rio Branco, São Paulo, Minas Gerais e Brasília, com céu claro ou parcialmente nublado, ideais para atividades ao ar livre.
+Pior tempo: Porto Alegre e Santa Catarina, devido à chuva moderada e nuvens carregadas, que podem limitar atividades externas.
+
+3. Recomendações de atividades
+João Pessoa e Recife: Atividades ao ar livre são recomendadas devido às condições favoráveis de nuvens dispersas e quebradas.
+Porto Alegre e Santa Catarina: Recomenda-se cautela ao sair devido à chuva moderada e nuvens carregadas.
+Manaus, Rio Branco, São Paulo, Minas Gerais e Brasília: Excelente clima para diversas atividades ao ar livre, como caminhadas e passeios.
+
+4. Tendência geral do clima
+A tendência geral mostra uma diversidade de condições climáticas. Regiões como Porto Alegre e Santa Catarina estão sujeitas a chuvas, enquanto áreas como Rio Branco, São Paulo, Minas Gerais e Brasília permanecem com tempo estável e agradável, favorecendo atividades ao ar livre.
+```
+
+## Referências
+* [OpenWeather Documentation](https://openweathermap.org/current)  
+* [OpenAI Documentataion](https://platform.openai.com/docs/guides/)  
+* [Pandas Documentation](https://pandas.pydata.org/docs/)

@@ -41,5 +41,11 @@ async def main():
     print("\nPreparando Dados para LLM")
     print(df_for_llm.columns)
 
+    data_for_llm: str = df_for_llm.to_json()
+
+    llm_analysis: str = await analize_weather_data(data_for_llm)
+    print("\nAnálise da LLM")
+    print(llm_analysis)
+
 if __name__ == "__main__":
     asyncio.run(main())
