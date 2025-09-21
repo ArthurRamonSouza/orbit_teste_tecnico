@@ -1,0 +1,10 @@
+{
+    "metadata": {
+        "timestamp": "2025-09-21T11:07:13.546093",
+        "api": "OpenAI API",
+        "model": "gpt-3.5-turbo",
+        "temperature": 0.2,
+        "max_output_tokens": 500
+    },
+    "analise_llm": "Análise Meteorológica\n\n1. Resumo das condições atuais\nAs condições climáticas variam entre as cidades analisadas. Em João Pessoa, Recife, Porto Alegre, Santa Catarina, Manaus, Rio Branco, São Paulo, Minas Gerais e Brasília, as temperaturas estão entre 18.93°C e 31.34°C. A umidade varia de 30% a 95%, e a pressão atmosférica varia de 1007 a 1017 hPa. As condições climáticas predominantes são nuvens em diferentes formas, com destaque para céu claro em Rio Branco.\n\n2. Cidade com melhor/pior tempo\nMelhor tempo: Rio Branco, com céu claro e temperatura agradável.\nPior tempo: Porto Alegre, devido à alta umidade e presença de nuvens, o que pode deixar o clima mais frio e úmido.\n\n3. Recomendações de atividades\nRio Branco: Aproveite o dia ensolarado para atividades ao ar livre, como caminhadas e passeios em parques.\nPorto Alegre: Atividades internas, como visitas a museus ou cinemas, são mais indicadas devido ao clima mais frio e úmido.\n\n4. Tendência geral do clima\nA tendência geral mostra uma diversidade de condições climáticas. Cidades com céu claro, como Rio Branco e São Paulo, tendem a ter um clima mais estável e agradável, enquanto locais com nuvens e alta umidade, como Porto Alegre, podem apresentar variações de temperatura e sensação térmica."
+}
